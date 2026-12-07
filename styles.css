@@ -401,7 +401,7 @@ main { padding-left: 84px; }
 }
 .hero-visual { min-height: clamp(480px, 60vh, 860px); }
 .hero-copy { padding: clamp(32px, 4.5vw, 96px); }
-.hero h1 { font-size: clamp(56px, 7.6vw, 168px); }
+.hero h1 { font-size: clamp(56px, 6.6vw, 150px); }
 .lede { font-size: clamp(15px, 1.1vw, 20px); max-width: 40vw; }
 .hero { padding-right: clamp(20px, 4vw, 96px); padding-left: clamp(20px, 4vw, 96px); }
 @media (min-width: 2000px) {
