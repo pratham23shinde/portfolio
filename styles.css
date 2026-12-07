@@ -280,6 +280,7 @@ main { padding-left: 84px; }
 
 .footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-left: 84px; /* clear the fixed side rail, same as main */
   padding: 28px clamp(20px, 4vw, 48px); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
 }
 
@@ -310,6 +311,7 @@ main { padding-left: 84px; }
   .rail a.is-active::after { content: ''; }
   .rail .rail-logo { display: none; }
   main { padding-left: 0; padding-bottom: 64px; }
+  .footer { margin-left: 0; padding-bottom: 92px; } /* room above the bottom rail bar */
   .topbar { left: 0; }
   .top-links a:not(.pill-btn) { display: none; }
   .hero { padding-top: 84px; }
