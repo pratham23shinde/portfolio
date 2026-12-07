@@ -534,7 +534,7 @@ main { padding-left: 84px; }
 .bg-icons { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .bg-icons span {
   position: absolute; width: var(--s); height: var(--s); color: rgba(255, 255, 255, 0.2);
-  animation: bg-float var(--t) ease-in-out var(--d) infinite alternate;
+  animation: bg-drift var(--t) ease-in-out var(--d) infinite;
   transition: color 0.8s var(--ease);
 }
 .bg-icons svg {
@@ -542,10 +542,33 @@ main { padding-left: 84px; }
   stroke-linecap: round; stroke-linejoin: round;
 }
 .hero-card:hover .bg-icons span { color: rgba(255, 255, 255, 0.36); }
-@keyframes bg-float {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  50%  { transform: translate(18px, -26px) rotate(7deg); }
-  100% { transform: translate(-14px, 16px) rotate(-5deg); }
+/* Each icon drifts through four points across the whole card, using its own --x/--y offsets */
+@keyframes bg-drift {
+  0%   { translate: 0 0; rotate: 0deg; }
+  25%  { translate: var(--x1) var(--y1); rotate: 6deg; }
+  50%  { translate: var(--x2) var(--y2); rotate: -5deg; }
+  75%  { translate: var(--x3) var(--y3); rotate: 4deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+.bg-icons span:nth-child(1) { --x1: 6vw;  --y1: -8vh;  --x2: -5vw; --y2: 10vh;  --x3: 3vw;  --y3: 4vh; }
+.bg-icons span:nth-child(2) { --x1: -7vw; --y1: 6vh;  --x2: 4vw;  --y2: -9vh;  --x3: -3vw; --y3: -5vh; }
+.bg-icons span:nth-child(3) { --x1: 9vw;  --y1: 4vh;  --x2: -8vw; --y2: -6vh;  --x3: 2vw;  --y3: 9vh; }
+.bg-icons span:nth-child(4) { --x1: -5vw; --y1: -10vh; --x2: 7vw;  --y2: 3vh;  --x3: -6vw; --y3: 6vh; }
+.bg-icons span:nth-child(5) { --x1: 8vw;  --y1: -6vh;  --x2: -4vw; --y2: 8vh;  --x3: 6vw;  --y3: -3vh; }
+.bg-icons span:nth-child(6) { --x1: -9vw; --y1: 5vh;  --x2: 5vw;  --y2: -7vh;  --x3: -2vw; --y3: 8vh; }
+.bg-icons span:nth-child(7) { --x1: 4vw;  --y1: 9vh;  --x2: -7vw; --y2: -4vh;  --x3: 5vw;  --y3: -8vh; }
+.bg-icons span:nth-child(8) { --x1: -6vw; --y1: -7vh; --x2: 8vw;  --y2: 6vh;  --x3: -4vw; --y3: 4vh; }
+
+/* Photo tile sweep: move the highlight inside the circle, so it never spills onto the card */
+.avatar-frame::after {
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.45) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  transform: none;
+  animation: tile-sweep-in 4.5s ease-in-out infinite;
+}
+@keyframes tile-sweep-in {
+  from { background-position: 100% 0; }
+  to   { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bg-icons span { animation: none; }
@@ -556,3 +579,6 @@ main { padding-left: 84px; }
 
 /* Keep each name line whole: the per-letter spans must not break mid-word */
 .hero h1 .l1, .hero h1 .l2 { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .avatar-frame::after { animation: none; display: none; }
+}
