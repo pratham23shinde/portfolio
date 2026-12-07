@@ -709,3 +709,18 @@ html[data-theme="light"] .contact-card {
   --white: #ffffff;
   color: #ffffff;
 }
+
+/* Light theme: remove the remaining red accents */
+html[data-theme="light"] .diagonal {
+  background: linear-gradient(105deg, transparent 58%, rgba(11, 75, 196, 0.1) 58%, rgba(11, 75, 196, 0.1) 60%, transparent 60%);
+}
+html[data-theme="light"] .panel:hover { border-color: rgba(11, 75, 196, 0.45); }
+html[data-theme="light"] .project { background: linear-gradient(170deg, #ffffff 0%, #f3f7ff 60%, #e6eefc 100%); }
+html[data-theme="light"] .project:hover { border-color: rgba(11, 75, 196, 0.5); box-shadow: 0 30px 60px rgba(11, 75, 196, 0.15); }
+html[data-theme="light"] .hero-card:hover { box-shadow: 0 50px 120px rgba(11, 75, 196, 0.35); }
+html[data-theme="light"] .contact-card { box-shadow: 0 40px 100px rgba(11, 75, 196, 0.2); }
+html[data-theme="light"] .chips span:hover { background: rgba(11, 75, 196, 0.12); border-color: rgba(11, 75, 196, 0.45); }
+html[data-theme="light"] .impact div:hover { border-color: rgba(11, 75, 196, 0.5); }
+html[data-theme="light"] .job:hover { border-color: rgba(11, 75, 196, 0.45); }
+html[data-theme="light"] .job-when { color: #0b3fa8; }
+html[data-theme="light"] .avatar-frame { background: #0b3fa8; }
