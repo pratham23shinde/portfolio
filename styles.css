@@ -101,7 +101,7 @@ main { padding-left: 84px; }
 .hero { padding: 96px clamp(20px, 4vw, 48px) 56px; }
 .hero-card {
   position: relative; min-height: min(640px, calc(100vh - 150px));
-  border-radius: 28px; overflow: hidden; isolation: isolate;
+  border-radius: 28px; overflow: visible; isolation: isolate;
   background:
     radial-gradient(900px 500px at 78% 30%, #ff5d7e 0%, transparent 60%),
     linear-gradient(135deg, #e11d48 0%, #9f1239 55%, #4c0519 100%);
@@ -466,13 +466,26 @@ main { padding-left: 84px; }
 }
 
 /* Card: slow sheen drifting across, and a breathing glow */
+/* Sheen stays inside the card: move the gradient with background-position, not transform */
 .hero-card::before {
-  content: ''; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 60%);
-  transform: translateX(-30%);
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.12) 50%, transparent 60%) no-repeat;
+  background-size: 220% 100%;
   animation: sheen-drift 16s ease-in-out infinite alternate;
 }
-@keyframes sheen-drift { to { transform: translateX(30%); } }
+@keyframes sheen-drift { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+/* Photo sits on top of the card's bottom edge, like a cut-out over the tile */
+.hero-card .watermark { right: 2%; bottom: 2%; font-size: clamp(90px, 15vw, 210px); }
+@media (min-width: 1101px) {
+  .hero-visual .avatar-stage { z-index: 3; translate: 0 34%; }
+}
+
+/* Light theme: blue suit photo instead of purple, dark theme keeps the original */
+.avatar-frame .photo-light { display: none; }
+html[data-theme="light"] .avatar-frame .photo-light { display: block; }
+html[data-theme="light"] .avatar-frame .photo-dark { display: none; }
 .hero-card { transition: box-shadow 0.8s var(--ease); }
 .hero-card:hover { box-shadow: 0 50px 120px rgba(225, 29, 72, 0.35); }
 
@@ -724,3 +737,25 @@ html[data-theme="light"] .impact div:hover { border-color: rgba(11, 75, 196, 0.5
 html[data-theme="light"] .job:hover { border-color: rgba(11, 75, 196, 0.45); }
 html[data-theme="light"] .job-when { color: #0b3fa8; }
 html[data-theme="light"] .avatar-frame { background: #0b3fa8; }
+
+/* ---- Hero cut-out photo: no circle, figure stands in front of the tile ---- */
+.hero-visual .avatar-stage {
+  width: min(56vw, 800px); aspect-ratio: auto; display: block;
+  align-self: end; z-index: 1; margin: 0 auto -4%;
+  translate: 0 0;
+}
+/* Desktop: the figure stands on the stats bar's top line */
+@media (min-width: 1101px) {
+  .hero-visual .avatar-stage { translate: -70px 19px; }
+}
+.hero-visual .cutout {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35));
+  /* fade the cropped bottom of the figure so it has no hard edge */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+.hero-visual .cutout.photo-light { display: none; }
+html[data-theme="light"] .hero-visual .cutout.photo-dark { display: none; }
+html[data-theme="light"] .hero-visual .cutout.photo-light { display: block; }
+.hero-stats { position: relative; z-index: 2; }
