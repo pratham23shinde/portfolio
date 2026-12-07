@@ -593,16 +593,16 @@ main { padding-left: 84px; }
 }
 .impact div:hover { transform: translateY(-4px); border-color: rgba(225, 29, 72, 0.5); }
 .impact strong { display: block; font-size: clamp(32px, 3.4vw, 48px); font-weight: 900; letter-spacing: -0.02em; color: var(--white); }
-.impact span:last-child { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.impact div > span:last-child { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 
-.timeline { list-style: none; display: grid; gap: 18px; position: relative; }
+.timeline { list-style: none; display: grid; gap: 18px; position: relative; margin: 0; padding: 0; }
 .job {
   display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 28px;
   padding: 26px 30px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
   transition: transform 0.6s var(--ease), border-color 0.6s var(--ease), background-color 0.6s var(--ease);
 }
 .job:hover { transform: translateX(6px); border-color: rgba(225, 29, 72, 0.45); background: rgba(255, 255, 255, 0.045); }
-.job-when { font-size: 13px; color: var(--red-2, #fb7185); letter-spacing: 0.04em; padding-top: 4px; }
+.job-when { font-size: 13px; color: #fda4af; letter-spacing: 0.04em; padding-top: 4px; }
 .job h3 { font-size: 20px; margin-bottom: 10px; }
 .job h3 span { color: var(--muted); font-weight: 500; }
 .job ul { list-style: none; display: grid; gap: 8px; }
@@ -667,3 +667,35 @@ html[data-theme="light"] .job:hover { background: #fff; }
 html[data-theme="light"] .contact-card .contact-details a,
 html[data-theme="light"] .contact-card .contact-details li { color: rgba(255, 255, 255, 0.92); }
 html[data-theme="light"] .footer { color: var(--muted); }
+
+/* ---------- Light theme: blue accents, matching the reference palette ---------- */
+html[data-theme="light"] {
+  --bg: #eef3fc;
+  --bg-2: #e2eaf8;
+  --ink: #0d1b3d;
+  --ink-2: #33466e;
+  --muted: #5b6b8c;
+  --red: #0b4bc4;
+  --red-2: #0b3fa8;
+  --red-glow: rgba(11, 75, 196, 0.4);
+  --cyan: #0b3fa8;
+}
+html[data-theme="light"] .hero-card {
+  background:
+    radial-gradient(900px 500px at 78% 30%, #5b9cff 0%, transparent 60%),
+    linear-gradient(135deg, #0b4bc4 0%, #0b3fa8 55%, #06133a 100%);
+  box-shadow: 0 40px 100px rgba(11, 75, 196, 0.25);
+}
+html[data-theme="light"] .hero h1 .l2 { color: #cfe0ff; }
+html[data-theme="light"] .job-when { color: #0b3fa8; }
+html[data-theme="light"] .avatar-frame { background: #0b3fa8; }
+html[data-theme="light"] .avatar-frame img { border-color: #0b3fa8; }
+html[data-theme="light"] .project::before { background: radial-gradient(circle, rgba(11, 75, 196, 0.35), transparent 70%); }
+html[data-theme="light"] .project:hover { border-color: rgba(11, 75, 196, 0.5); box-shadow: 0 30px 60px rgba(11, 75, 196, 0.15); }
+html[data-theme="light"] .chips span:hover { background: rgba(11, 75, 196, 0.12); border-color: rgba(11, 75, 196, 0.45); }
+html[data-theme="light"] .impact div:hover { border-color: rgba(11, 75, 196, 0.5); }
+html[data-theme="light"] .job:hover { border-color: rgba(11, 75, 196, 0.45); }
+html[data-theme="light"] .contact-card {
+  background: linear-gradient(135deg, #0b4bc4 0%, #0b3fa8 55%, #06133a 100%);
+}
+html[data-theme="light"] .pill-btn { background: #0b3fa8; color: #fff; }
