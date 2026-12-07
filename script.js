@@ -3,6 +3,21 @@
   const root = document.documentElement;
   root.classList.add('js');
 
+  // Light / dark theme toggle (choice is remembered)
+  const themeBtn = document.getElementById('theme-toggle');
+  const applyTheme = (t) => {
+    root.dataset.theme = t;
+    themeBtn && themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  applyTheme(root.dataset.theme || 'dark');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Footer year
