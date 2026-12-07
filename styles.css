@@ -582,3 +582,46 @@ main { padding-left: 84px; }
 @media (prefers-reduced-motion: reduce) {
   .avatar-frame::after { animation: none; display: none; }
 }
+
+/* ---------- Experience, education, impact and contact details ---------- */
+.impact {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px;
+}
+.impact div {
+  padding: 22px 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line);
+  transition: transform 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+.impact div:hover { transform: translateY(-4px); border-color: rgba(225, 29, 72, 0.5); }
+.impact strong { display: block; font-size: clamp(32px, 3.4vw, 48px); font-weight: 900; letter-spacing: -0.02em; color: var(--white); }
+.impact span:last-child { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.timeline { list-style: none; display: grid; gap: 18px; position: relative; }
+.job {
+  display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 28px;
+  padding: 26px 30px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
+  transition: transform 0.6s var(--ease), border-color 0.6s var(--ease), background-color 0.6s var(--ease);
+}
+.job:hover { transform: translateX(6px); border-color: rgba(225, 29, 72, 0.45); background: rgba(255, 255, 255, 0.045); }
+.job-when { font-size: 13px; color: var(--red-2, #fb7185); letter-spacing: 0.04em; padding-top: 4px; }
+.job h3 { font-size: 20px; margin-bottom: 10px; }
+.job h3 span { color: var(--muted); font-weight: 500; }
+.job ul { list-style: none; display: grid; gap: 8px; }
+.job li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.job li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--red); border-radius: 2px; }
+
+.edu { margin-top: 18px; }
+.edu h3 { font-size: 20px; margin: 8px 0 6px; }
+.edu p { color: var(--muted); }
+
+.contact-details { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 18px 0 26px; }
+.contact-details a, .contact-details li { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.contact-details a:hover { color: var(--white); text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .impact { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impact div, .job { transition: none; }
+  .impact div:hover, .job:hover { transform: none; }
+}
