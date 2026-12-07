@@ -699,3 +699,13 @@ html[data-theme="light"] .contact-card {
   background: linear-gradient(135deg, #0b4bc4 0%, #0b3fa8 55%, #06133a 100%);
 }
 html[data-theme="light"] .pill-btn { background: #0b3fa8; color: #fff; }
+
+/* Light theme: text on the blue hero and contact cards must stay white */
+html[data-theme="light"] .hero-card,
+html[data-theme="light"] .contact-card {
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.88);
+  --muted: rgba(255, 255, 255, 0.72);
+  --white: #ffffff;
+  color: #ffffff;
+}
