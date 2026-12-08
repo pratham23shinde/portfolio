@@ -1,337 +1,250 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prathamesh Shinde · Java Backend Engineer</title>
-  <meta name="description" content="Prathamesh Shinde, Java Backend Engineer with 4.5+ years building event-driven backend systems with Spring Boot, Kafka, Redis and PostgreSQL.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e11d48'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='900' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme') || 'dark';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prathamesh Shinde: Java backend engineer in Pune</title>
+<meta name="description" content="Spring Boot services, Kafka pipelines and the data layers under them, built and tested by Prathamesh Shinde over 4.5 years of production work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prathamesh Shinde: Java backend engineer in Pune">
+<meta property="og:description" content="Spring Boot, Kafka and PostgreSQL work from 4.5 years in production, with three projects to read on GitHub.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://pratham23shinde.github.io/portfolio/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Work Sans", system-ui, sans-serif;
+  --font-text: "Work Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside a visual -->
+<style>
+  #work .panel { --p-h: 176px; --ground-bg: #e9eefc; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: var(--s-4); padding: var(--s-6); }
+  #experience .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); padding: var(--s-6); background: #e9eefc; border-radius: var(--r-lg); }
+  @media (min-width: 1280px) { #experience .tools { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  #experience .tools > span { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
+  @media (min-width: 640px) and (max-width: 1023px) { #work { --h: 2; } #work .panel { --p-h: 280px; } #platform .frame--split { --ratio: 56%; } #experience .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #experience .grid > * { grid-column: auto; } #experience .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-5) var(--s-3); } }
+  @media (max-width: 639px) { #experience .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-4) var(--s-3); gap: var(--s-4) var(--s-2); } #work .panel { --p-h: 136px; } }
+</style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+<!-- type: service (an engineer people hire)
+     deal: hero split (film and photo re-dealt: no film, and the portrait is 1312px with no calm side), nav nav-split (no panel: no photographs of the work),
+     close close-type, footer footer-dark, rhythm dark-band, buttons arrow, mark arc, grounds none
+     palette white-link-blue (a white sheet and one blue link colour, the look of documentation and API references), type work-sans
+     moments: word-highlight in #approach -->
 
-  <!-- Side rail, like the section menu in the reference designs -->
-  <nav class="rail" aria-label="Sections">
-    <a href="#top" class="rail-logo" aria-label="Back to top">PS</a>
-    <ul>
-      <li><a href="#about" data-rail><span>About</span></a></li>
-      <li><a href="#experience" data-rail><span>Experience</span></a></li>
-      <li><a href="#work" data-rail><span>Work</span></a></li>
-      <li><a href="#stack" data-rail><span>Stack</span></a></li>
-      <li><a href="#contact" data-rail><span>Contact</span></a></li>
-    </ul>
-  </nav>
-
-  <header class="topbar">
-    <a href="#top" class="brand"><span class="mark">PS</span> Prathamesh Shinde</a>
-    <div class="top-links">
-      <a href="https://github.com/pratham23shinde" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/prathamesh-shinde-java/" data-linkedin target="_blank" rel="noopener">LinkedIn</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <a class="pill-btn" href="#contact">Hire me</a>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#work">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#platform">Order platform</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span translate="no">Prathamesh Shinde</span></a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:pratham232.shinde@gmail.com">Email Prathamesh</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-card">
-        <span class="watermark" aria-hidden="true">BACKEND</span>
-
-        <!-- Floating developer icons drifting slowly behind the card -->
-        <div class="bg-icons" aria-hidden="true">
-          <span style="top: 8%; left: 48%; --s: 54px; --t: 22s; --d: 0s">
-            <svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9M18 9.5c0 6-12 3-12 7.5"/></svg>
-          </span>
-          <span style="top: 22%; left: 78%; --s: 46px; --t: 26s; --d: -4s">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>
-          </span>
-          <span style="top: 58%; left: 60%; --s: 60px; --t: 24s; --d: -8s">
-            <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-          </span>
-          <span style="top: 72%; left: 84%; --s: 52px; --t: 28s; --d: -2s">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-          </span>
-          <span style="top: 66%; left: 34%; --s: 40px; --t: 30s; --d: -12s">
-            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
-          </span>
-          <span style="top: 44%; left: 92%; --s: 38px; --t: 20s; --d: -6s">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
-          </span>
-          <span style="top: 84%; left: 50%; --s: 44px; --t: 25s; --d: -10s">
-            <svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 7.5v9M6 12c0-2 6 0 9.5 0"/></svg>
-          </span>
-          <span style="top: 6%; left: 70%; --s: 30px; --t: 32s; --d: -14s">
-            <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-          </span>
-        </div>
-
-        <div class="hero-copy">
-          <p class="kicker reveal"><span class="chip">Java</span> Backend Engineer · 4.5+ years</p>
-          <h1 class="reveal" style="--d: 1">
-            <span class="l1">Prathamesh</span>
-            <span class="l2">Shinde</span>
-          </h1>
-          <p class="tagline reveal" style="--d: 2">
-            <span id="typed"></span><span class="caret">|</span>
-          </p>
-          <p class="lede reveal" style="--d: 3">
-            I build backend systems that stay correct under load: REST APIs, Kafka-driven pipelines,
-            caching and data layers, with tests and CI from the start.
-          </p>
-          <div class="cta reveal" style="--d: 4">
-            <a class="btn primary" href="#work">View projects</a>
-            <a class="btn ghost" href="https://github.com/pratham23shinde" target="_blank" rel="noopener">GitHub →</a>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal" style="--d: 2">
-          <div class="burst" aria-hidden="true"></div>
-          <div class="avatar-stage">
-            <img class="cutout photo-dark" src="assets/photo-cutout.png" alt="Portrait of Prathamesh Shinde" width="800" height="731">
-            <img class="cutout photo-light" src="assets/photo-cutout-blue.png" alt="" aria-hidden="true" width="800" height="731">
-          </div>
-          <div class="ring-badge" aria-label="Experience">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="44" class="track" />
-              <circle cx="50" cy="50" r="44" class="meter" pathLength="100" data-fill="90" />
-            </svg>
-            <div><strong data-count="4.5" data-decimals="1">0</strong><span>yrs</span></div>
-          </div>
-        </div>
-
-        <ul class="hero-stats reveal" style="--d: 5">
-          <li><span>Experience</span><strong>4.5+ years</strong></li>
-          <li><span>Featured projects</span><strong data-count="3" data-decimals="0">0</strong></li>
-          <li><span>Services in one platform</span><strong data-count="2" data-decimals="0">0</strong></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section about">
-      <div class="diagonal" aria-hidden="true"></div>
-      <div class="about-inner">
-        <header class="section-head reveal">
-          <span class="eyebrow">01 · About</span>
-          <h2>Backend engineer<br>who ships.</h2>
-        </header>
-        <div class="about-grid">
-          <article class="panel reveal" style="--d: 1">
-            <h3>What I do</h3>
-            <p>
-              I design and build server-side systems in Java. My focus is the part that keeps an app
-              correct under load: transaction boundaries, idempotent message handling, caching strategy
-              and database locking.
-            </p>
-            <p>
-              I work across the stack when a feature needs it, from Angular front ends to Dockerised
-              deployments, and everything I ship has automated tests and CI behind it.
-            </p>
-          </article>
-          <article class="panel reveal" style="--d: 2">
-            <h3>Right now</h3>
-            <ul class="checks">
-              <li>Event-driven services with Kafka and Spring Boot 4</li>
-              <li>Java 25 with modern Spring patterns and clean layering</li>
-              <li>Angular front ends for microservice-backed apps</li>
-              <li>Open source work on GitHub</li>
-            </ul>
-          </article>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Open to backend and full-stack roles</p>
+        <h1 id="hero-h">Java backend engineer in Pune</h1>
+        <p class="hero__lead">I build Spring Boot services, Kafka pipelines and the data layers under them. 4.5 years in production, most recently on a dialysis care platform.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:pratham232.shinde@gmail.com">Email Prathamesh<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#work">See the projects</a>
         </div>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section experience">
-      <header class="section-head reveal">
-        <span class="eyebrow">02 · Experience</span>
-        <h2>Where I've worked</h2>
-      </header>
-
-      <div class="impact reveal" style="--d: 1">
-        <div><strong><span data-count="25" data-decimals="0">0</span>+</strong><span>Features delivered</span></div>
-        <div><strong><span data-count="25" data-decimals="0">0</span>%</strong><span>Faster releases</span></div>
-        <div><strong><span data-count="90" data-decimals="0">0</span>%</strong><span>Test coverage</span></div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/photo.jpg" srcset="assets/photo-800.jpg 800w, assets/photo.jpg 1312w" sizes="(max-width: 639px) 100vw, 50vw" alt="Prathamesh Shinde in a burgundy suit and bow tie, in an office" style="--ly-pos: 50% 30%" width="1312" height="1199" fetchpriority="high" data-source="client" data-subject="portrait">
+        <div class="ly-float">
+          <div class="ly-float__row"><span>Since Aug 2023</span><span>CitiusTech</span></div>
+          <div class="ly-float__title">Software Engineer, healthcare microservices</div>
+        </div>
       </div>
+    </div></div>
+  </section>
 
-      <ol class="timeline">
-        <li class="job reveal" style="--d: 1">
-          <div class="job-when mono">Aug 2023 – Present</div>
-          <div class="job-body">
-            <h3>Software Engineer <span>· CitiusTech Healthcare Ltd</span></h3>
-            <ul>
-              <li>Delivered 25+ features and PCRs for Chairside, a GCP-based microservices platform for DaVita Dialysis Care.</li>
-              <li>Cut production defects by 10% through root cause analysis, defect triage and expanded automated tests.</li>
-              <li>Built Spring Boot services and React components, documented REST APIs with Swagger, and cut release cycle time by 25% with Dockerized deployments.</li>
-              <li>Mentored junior developers on Java 8, Spring Boot and DevOps practices, improving onboarding efficiency by 20%.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job reveal" style="--d: 2">
-          <div class="job-when mono">Dec 2022 – Jun 2023</div>
-          <div class="job-body">
-            <h3>Trainee Software Engineer <span>· Revature, Pune</span></h3>
-            <ul>
-              <li>Led a 5-member team building a Patient Management System for appointment booking, physician approvals and digital health records.</li>
-              <li>Architected Spring Boot services on AWS (RDS, S3, CloudFront, Load Balancer, Kubernetes).</li>
-              <li>Automated CI/CD with Jenkins and Docker, cutting release effort by 40%, with 90% test coverage using JUnit, Mockito and Selenium.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job reveal" style="--d: 3">
-          <div class="job-when mono">Jan 2022 – Sep 2022</div>
-          <div class="job-body">
-            <h3>Software Engineer Intern <span>· Pitney Bowes</span></h3>
-            <ul>
-              <li>Wrote unit and integration tests with JUnit for several Spring Boot microservices.</li>
-              <li>Cut a legacy test framework's initialization time from 5 minutes to 10 seconds by removing performance bottlenecks.</li>
-              <li>Built RESTful APIs with Java and Spring Boot, plus monitoring scripts for a Customer Support Dashboard and IoT applications.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <article class="panel edu reveal" style="--d: 1">
-        <span class="eyebrow">Education</span>
-        <h3>B.E. in Computer Engineering</h3>
-        <p>Savitribai Phule University, Pune · Jun 2018 – May 2022 · CGPA 8.56</p>
-      </article>
-    </section>
-
-    <!-- WORK -->
-    <section id="work" class="section work">
-      <header class="section-head reveal">
-        <span class="eyebrow">03 · Selected work</span>
-        <h2>Projects</h2>
-      </header>
-
-      <div class="cards">
-        <article class="project tilt reveal" data-tilt style="--d: 1">
-          <div class="project-top">
-            <span class="pill">Featured</span>
-            <span class="mono">Java 25 · Spring Boot 4</span>
-          </div>
+  <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">Backend projects with source on GitHub</h2>
+        <p>Each one is built on Spring Boot and tested in CI.</p>
+      </div>
+      <div class="grid">
+        <a class="card card--row span-4" href="https://github.com/pratham23shinde/order-event-platform">
           <h3>Order Event Platform</h3>
-          <p>
-            Event-driven order system. Two Spring Boot services talk through Kafka: an order is saved
-            and published only after the database commit, then the inventory service reserves stock
-            under a pessimistic lock. Redis caches the catalogue, and an Angular console shows live status.
-          </p>
-          <ul class="tags">
-            <li>Kafka</li><li>Redis</li><li>PostgreSQL</li><li>Angular</li><li>Docker Compose</li><li>GitHub Actions</li>
-          </ul>
-          <a class="project-link" href="https://github.com/pratham23shinde/order-event-platform" target="_blank" rel="noopener">Source code →</a>
-        </article>
-
-        <article class="project tilt reveal" data-tilt style="--d: 2">
-          <div class="project-top">
-            <span class="pill">Healthcare</span>
-            <span class="mono">Spring Boot 3 · Microservices</span>
+          <p>Two Spring Boot services that agree on stock through Kafka, with Redis caching the catalogue.</p>
+          <div class="panel" role="img" aria-label="Built with Java, Kafka, Redis and PostgreSQL">
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic ic-tall" src="assets/icons/java.svg" alt="" width="30" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic ic-tall ic-ink" src="assets/icons/kafka.svg" alt="" width="25" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/redis.svg" alt="" width="40" height="34"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="" width="39" height="40"></span>
           </div>
+        </a>
+        <a class="card card--row span-4" href="https://github.com/pratham23shinde/patient-management-system">
           <h3>Patient Management System</h3>
-          <p>
-            Healthcare microservices platform: separate services for patient information, health
-            records, physician availability, appointments and authentication, behind a Spring Cloud
-            Gateway, with Consul for service discovery and Auth0 for login. The Angular front end
-            runs in Docker, and the pipeline is built with Jenkins.
-          </p>
-          <ul class="tags">
-            <li>Spring Cloud Gateway</li><li>Consul</li><li>MySQL</li><li>Auth0</li><li>Angular</li><li>Jenkins</li>
-          </ul>
-          <a class="project-link" href="https://github.com/pratham23shinde/patient-management-system" target="_blank" rel="noopener">Source code →</a>
-        </article>
-
-        <article class="project tilt reveal" data-tilt style="--d: 3">
-          <div class="project-top">
-            <span class="pill">Full stack</span>
-            <span class="mono">Spring Boot 4 · React</span>
+          <p>Patients, records, appointments and login as separate services behind a Spring Cloud Gateway.</p>
+          <div class="panel" role="img" aria-label="Built with Spring, Consul, Auth0 and Jenkins">
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/spring.svg" alt="" width="40" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/consul.svg" alt="" width="40" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic ic-ink" src="assets/icons/auth0.svg" alt="" width="36" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic ic-tall" src="assets/icons/jenkins.svg" alt="" width="25" height="40"></span>
           </div>
+        </a>
+        <a class="card card--row span-4" href="https://github.com/pratham23shinde/expense-splitter">
           <h3>Expense Splitter</h3>
-          <p>
-            Group expense splitter. Split bills equally or by exact amounts, see live balances,
-            and get the fewest payments needed to settle up. Money is stored as whole cents, and
-            integration tests run against a real PostgreSQL container.
-          </p>
-          <ul class="tags">
-            <li>Spring Boot 4</li><li>Flyway</li><li>PostgreSQL</li><li>Testcontainers</li><li>React</li><li>Docker Compose</li>
+          <p>Splits group bills and finds the fewest payments to settle up. Money is kept in whole cents.</p>
+          <div class="panel" role="img" aria-label="Built with Spring Boot, React, PostgreSQL and Docker">
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/spring.svg" alt="" width="40" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/react.svg" alt="" width="40" height="36"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="" width="39" height="40"></span>
+            <span class="ic-tile ic-tile--56"><img loading="lazy" class="ic ic-land" src="assets/icons/docker.svg" alt="" width="40" height="29"></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="approach" data-moment="word-highlight" aria-label="How I work">
+    <div class="wrap">
+      <p class="t-label">How I work</p>
+      <p class="mo-wh__text">Most of my work is the part that keeps an app correct under load: transaction boundaries, message handlers that can run twice safely, caching and <strong>database locking</strong>. Every service I ship has tests and CI behind it.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="platform" aria-labelledby="platform-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="platform-h">How an order moves through the platform</h2>
+          <p class="t-lead">The order service saves the order to PostgreSQL and publishes it to Kafka only after the commit. The inventory service then reserves stock under a row lock.</p>
+          <ul class="stack-2">
+            <li>Java 25 and Spring Boot 4</li>
+            <li>An Angular console shows each order’s status live</li>
+            <li>Tests run in GitHub Actions</li>
           </ul>
-          <a class="project-link" href="https://github.com/pratham23shinde/expense-splitter" target="_blank" rel="noopener">Source code →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- STACK -->
-    <section id="stack" class="section stack-section">
-      <header class="section-head reveal">
-        <span class="eyebrow">04 · Skills</span>
-        <h2>Tools I reach for</h2>
-      </header>
-      <div class="stack">
-        <div class="stack-group reveal" style="--d: 1">
-          <h3>Languages</h3>
-          <div class="chips"><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+          <p><a class="link" href="https://github.com/pratham23shinde/order-event-platform">Read the source on GitHub</a></p>
         </div>
-        <div class="stack-group reveal" style="--d: 2">
-          <h3>Backend</h3>
-          <div class="chips"><span>Spring Boot</span><span>Spring Cloud</span><span>Spring Data</span><span>Spring Security</span><span>Hibernate</span><span>REST APIs</span><span>Microservices</span><span>Kafka</span><span>Consul</span><span>Auth0</span></div>
-        </div>
-        <div class="stack-group reveal" style="--d: 3">
-          <h3>Frontend</h3>
-          <div class="chips"><span>React</span><span>Angular</span><span>Material UI</span></div>
-        </div>
-        <div class="stack-group reveal" style="--d: 4">
-          <h3>Cloud and DevOps</h3>
-          <div class="chips"><span>GCP</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>CI/CD</span><span>Grafana</span></div>
-        </div>
-        <div class="stack-group reveal" style="--d: 5">
-          <h3>Databases</h3>
-          <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>Redis</span></div>
-        </div>
-        <div class="stack-group reveal" style="--d: 6">
-          <h3>Testing and tools</h3>
-          <div class="chips"><span>JUnit</span><span>Mockito</span><span>Selenium</span><span>Postman</span><span>Swagger</span><span>Maven</span><span>Gradle</span><span>Git</span><span>Jira</span></div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout":"tree","alt":"An order is saved to PostgreSQL, published to Kafka after the commit, and the inventory service reserves stock under a row lock.","ground":"none","size":"band","motion":{"pulse":"none"},"root":{"label":"Order service","icon":"spring","children":[{"label":"PostgreSQL","icon":"postgres","children":[{"label":"Order saved","done":true},{"label":"Commit","done":true}]},{"label":"Kafka","icon":"kafka","children":[{"label":"Event published","done":true}]},{"label":"Inventory service","icon":"spring","children":[{"label":"Row locked","done":true},{"label":"Stock reserved","done":true}]}]}}</script></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <div class="contact-card reveal">
-        <span class="watermark small" aria-hidden="true">HIRE</span>
-        <span class="eyebrow">05 · Contact</span>
-        <h2>Let's build something solid.</h2>
-        <p>Open to backend and full-stack roles. The fastest way to reach me is GitHub or LinkedIn.</p>
-        <ul class="contact-details">
-          <li><a href="mailto:pratham232.shinde@gmail.com">pratham232.shinde@gmail.com</a></li>
-          <li><a href="tel:+919579725388">+91-9579725388</a></li>
-          <li>Pune, India</li>
-        </ul>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/pratham23shinde" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/prathamesh-shinde-java/" data-linkedin target="_blank" rel="noopener">LinkedIn</a>
+  <section class="section" id="experience" style="--hm: 2" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h">Backend experience since 2022</h2>
+        <p>Three roles and a degree, and the tools I used in them.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <ul class="rows">
+        <li><span class="rows__name">Software Engineer, CitiusTech Healthcare</span><p>25+ features for Chairside, DaVita’s dialysis care platform on GCP. Docker deployments cut release time by 25%.</p><span class="rows__value">Aug 2023 to now</span></li>
+        <li><span class="rows__name">Trainee Software Engineer, Revature</span><p>Led a team of five on a patient management system on AWS, with 90% test coverage.</p><span class="rows__value">Dec 2022 to Jun 2023</span></li>
+        <li><span class="rows__name">Software Engineer Intern, Pitney Bowes</span><p>Cut a legacy test framework’s start-up from 5 minutes to 10 seconds.</p><span class="rows__value">Jan to Sep 2022</span></li>
+        <li><span class="rows__name">B.E. Computer Engineering, Savitribai Phule Pune University</span><p>CGPA 8.56.</p><span class="rows__value">2018 to 2022</span></li>
+      </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="tools" role="img" aria-label="Tools: Java, Spring Boot, Hibernate, Kafka, PostgreSQL, MySQL, Redis, Swagger, Docker, Kubernetes, Jenkins, GitHub Actions, Google Cloud, AWS, Angular, React, TypeScript and Postman">
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic ic-tall" src="assets/icons/java.svg" alt="" width="30" height="40"></span><span class="t-label">Java</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/spring.svg" alt="" width="40" height="40"></span><span class="t-label">Spring Boot</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/hibernate.svg" alt="" width="38" height="40"></span><span class="t-label">Hibernate</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic ic-tall ic-ink" src="assets/icons/kafka.svg" alt="" width="25" height="40"></span><span class="t-label">Kafka</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="" width="39" height="40"></span><span class="t-label">PostgreSQL</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/mysql.svg" alt="" width="40" height="39"></span><span class="t-label">MySQL</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/redis.svg" alt="" width="40" height="34"></span><span class="t-label">Redis</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/swagger.svg" alt="" width="40" height="40"></span><span class="t-label">Swagger</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic ic-land" src="assets/icons/docker.svg" alt="" width="40" height="29"></span><span class="t-label">Docker</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/kubernetes.svg" alt="" width="40" height="39"></span><span class="t-label">Kubernetes</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic ic-tall" src="assets/icons/jenkins.svg" alt="" width="25" height="40"></span><span class="t-label">Jenkins</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/github-actions.svg" alt="" width="40" height="40"></span><span class="t-label">GitHub Actions</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/google-cloud.svg" alt="" width="40" height="32"></span><span class="t-label">Google Cloud</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24"></span><span class="t-label">AWS</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/angular.svg" alt="" width="38" height="40"></span><span class="t-label">Angular</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/react.svg" alt="" width="40" height="36"></span><span class="t-label">React</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/typescript.svg" alt="" width="40" height="40"></span><span class="t-label">TypeScript</span></span>
+            <span><span class="ic-tile ic-tile--48"><img loading="lazy" class="ic" src="assets/icons/postman.svg" alt="" width="40" height="40"></span><span class="t-label">Postman</span></span>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Prathamesh Shinde</span>
-  </footer>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Email me about a backend role</h2>
+        <p>Open to backend and full-stack roles.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:pratham232.shinde@gmail.com">Email Prathamesh<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span translate="no">Prathamesh Shinde</span></a>
+          <p class="footer__lede">Java backend engineer in Pune, India.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Pages</h3><ul><li><a href="#work">Projects</a></li><li><a href="#platform">Order platform</a></li><li><a href="#experience">Experience</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/pratham23shinde">GitHub</a></li><li><a href="https://www.linkedin.com/in/prathamesh-shinde-java/">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Prathamesh Shinde</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
 
-  <script src="script.js?v=5"></script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="mailto:pratham232.shinde@gmail.com">Email Prathamesh</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
