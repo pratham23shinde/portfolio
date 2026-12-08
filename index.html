@@ -50,8 +50,17 @@
   #experience .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); padding: var(--s-6); background: #e9eefc; border-radius: var(--r-lg); }
   @media (min-width: 1280px) { #experience .tools { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   #experience .tools > span { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
-  @media (min-width: 640px) and (max-width: 1023px) { #work { --h: 2; } #work .panel { --p-h: 280px; } #platform .frame--split { --ratio: 56%; } #experience .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #experience .grid > * { grid-column: auto; } #experience .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-5) var(--s-3); } }
+  @media (min-width: 640px) and (max-width: 1023px) { #work .panel { --p-h: 280px; } #platform .frame--split { --ratio: 56%; } #experience .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #experience .grid > * { grid-column: auto; } #experience .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-5) var(--s-3); } }
   @media (max-width: 639px) { #experience .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-4) var(--s-3); gap: var(--s-4) var(--s-2); } #work .panel { --p-h: 136px; } }
+  /* tighter rhythm: sections size to their content and use smaller padding (desktop and tablet) */
+  @media (min-width: 640px) {
+    :root { --padt: 72px; --padb: 56px; }
+    main > section:not(.hero), footer.closing { height: auto; min-height: 0; }
+    main > section:not(.hero) h2 { font-size: clamp(32px, 3.4vw, 44px); }
+    .section-head { margin-bottom: var(--s-6); }
+    #work .panel { --p-h: 140px; }
+    #experience .tools { padding: var(--s-5); }
+  }
 </style>
 </head>
 <body>
